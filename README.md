@@ -14,9 +14,11 @@ Sable simulated contraptions.
   contraption moves.
 - Mechanical Rollers pave and clear the projected main world while respecting
   the contraption's current orientation, including inverted contraptions.
-- On a simulated contraption, the Roller Mode named **Simulated Behavior**
-  enables the projected roller behavior. It is otherwise labelled **Replace
-  Tracks** and retains normal Create behavior.
+- Mechanical Rollers and Ploughs use their projected main-world behavior
+  automatically whenever they are on a Sable simulated contraption.
+- Both actors have a Swivel Bearing-style redstone lock selector with **Always
+  Locked**, **Unpowered -> Locked**, **Powered -> Locked**, and **Always
+  Unlocked** modes. **Always Unlocked** is the default.
 - The simulated roller uses paving blocks from inventories on the same
   simulated contraption.
 - Simulated roller animation eases naturally to a stop when the contraption
@@ -33,8 +35,8 @@ native Create roller ticker for ordinary, main-world contraptions while leaving
 the Sable sub-level behavior in place for simulated contraptions.
 
 As a result, **Clear Blocks and Pave** once again replaces valid existing
-roadbed as well as filling empty spaces. The simulated roller's opt-in
-**Simulated Behavior** mode remains separate and unchanged.
+roadbed as well as filling empty spaces. Simulated actors remain a separate
+code path and use their own redstone locking controls.
 
 ## Configuration
 
@@ -42,7 +44,7 @@ The mod creates a server-synchronised configuration file named
 `create_mod_roller_plough_fix-server.toml`. In singleplayer, it is stored in
 the world's `serverconfig` folder; on a dedicated server, it is in that
 server world's `serverconfig` folder. Its values are sent to connected
-players, so the Roller's mode label and animation match the server's behavior.
+players, so simulated Roller and Plough behavior matches the server settings.
 
 All settings default to the current behavior:
 
@@ -50,10 +52,11 @@ All settings default to the current behavior:
 | --- | --- | --- |
 | `simulated_behavior.enabled` | `true` | Master switch for every simulated-contraption feature added by this mod. |
 | `simulated_behavior.mechanical_plough.enabled` | `true` | Lets Mechanical Ploughs act in the main world from Sable contraptions. |
-| `simulated_behavior.mechanical_roller.enabled` | `true` | Lets Mechanical Rollers use **Simulated Behavior** from Sable contraptions. When off, the mode returns to Aeronautics' normal **Replace Tracks** label. |
+| `simulated_behavior.mechanical_roller.enabled` | `true` | Lets Mechanical Rollers act in the main world from Sable contraptions. |
 | `simulated_behavior.mechanical_roller.clear_headroom_blocks` | `2` | Number of blocks above the paved surface cleared by a simulated Roller (`0`–`2`). |
 | `simulated_behavior.mechanical_roller.consume_paving_materials` | `true` | Requires paving blocks to be taken from an inventory on the same simulated contraption. |
 | `simulated_behavior.mechanical_roller.reverse_animation_easing` | `0.25` | Controls how gradually a simulated Roller wheel stops after reversing; `1.0` stops immediately. |
+| `mechanical_roller.synchronize_adjacent_settings` | `false` | When enabled, adjacent simulated Rollers copy paving-filter changes. Ordinary non-simulated Rollers retain Create's normal synchronization. |
 
 These settings affect only Sable simulated contraptions. The ordinary
 Mechanical Roller **Clear Blocks and Pave** compatibility fix remains enabled

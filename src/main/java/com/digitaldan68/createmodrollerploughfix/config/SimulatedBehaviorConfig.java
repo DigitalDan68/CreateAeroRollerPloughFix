@@ -46,6 +46,10 @@ public final class SimulatedBehaviorConfig {
         return isSimulatedRollerEnabled() ? SERVER.reverseAnimationEasing.get().floatValue() : 0.25F;
     }
 
+    public static boolean synchronizeAdjacentRollerSettings() {
+        return SERVER_SPEC.isLoaded() && SERVER.synchronizeAdjacentRollerSettings.getAsBoolean();
+    }
+
     public static final class Server {
 
         private final ModConfigSpec.BooleanValue enabled;
@@ -54,6 +58,7 @@ public final class SimulatedBehaviorConfig {
         private final ModConfigSpec.IntValue clearHeadroomBlocks;
         private final ModConfigSpec.BooleanValue consumePavingMaterials;
         private final ModConfigSpec.DoubleValue reverseAnimationEasing;
+        private final ModConfigSpec.BooleanValue synchronizeAdjacentRollerSettings;
 
         private Server(ModConfigSpec.Builder builder) {
             builder.comment("Settings for functionality added to Sable simulated contraptions.")
@@ -87,6 +92,15 @@ public final class SimulatedBehaviorConfig {
                 .defineInRange("reverse_animation_easing", 0.25D, 0.01D, 1.0D);
             builder.pop();
 
+            builder.pop();
+
+            builder.comment("Settings that apply to Mechanical Rollers in every world.")
+                .push("mechanical_roller");
+            synchronizeAdjacentRollerSettings = builder.comment(
+                    "Copy paving-filter changes to adjacent simulated Mechanical Rollers.",
+                    "This setting does not alter ordinary, non-simulated Rollers."
+                )
+                .define("synchronize_adjacent_settings", false);
             builder.pop();
         }
     }

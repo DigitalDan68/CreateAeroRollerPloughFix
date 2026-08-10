@@ -25,18 +25,12 @@ import net.neoforged.neoforge.items.IItemHandler;
  */
 public final class SimulatedRollerHandler {
 
-    /**
-     * Create Aeronautics' fourth Roller Mode: "Replace Tracks". On a Sable
-     * contraption we repurpose it as the opt-in for world-projected paving.
-     */
-    public static final int SIMULATED_PAVING_MODE = 3;
-
     private SimulatedRollerHandler() {
     }
 
     public static BlockPos tick(RollerBlockEntity roller, ServerSubLevel subLevel, BlockPos previousWorldPos) {
         ServerLevel level = (ServerLevel) roller.getLevel();
-        if (level == null || roller.filtering == null || roller.mode == null) {
+        if (level == null) {
             return previousWorldPos;
         }
 
@@ -49,18 +43,15 @@ public final class SimulatedRollerHandler {
         // Continue tracking the projected position while disabled. This makes
         // a live config change safe: enabling the feature cannot pave a path
         // the roller travelled while it was off.
-        if (!SimulatedBehaviorConfig.isSimulatedRollerEnabled()) {
+        if (!SimulatedBehaviorConfig.isSimulatedRollerEnabled()
+            || SimulatedRedstoneLocking.isLocked(roller)) {
+            return worldPos;
+        }
+        if (roller.filtering == null) {
             return worldPos;
         }
         if (worldPos.equals(previousWorldPos)) {
             return previousWorldPos;
-        }
-
-        // The existing Replace Tracks option is the per-roller opt-in. Keep
-        // tracking its position while disabled so toggling it on does not
-        // process every block the contraption travelled across while off.
-        if (roller.mode.getValue() != SIMULATED_PAVING_MODE) {
-            return worldPos;
         }
 
         Vec3 previousCenter = previousWorldPos.getCenter();
@@ -101,8 +92,8 @@ public final class SimulatedRollerHandler {
         ItemStack filter = roller.filtering.getFilter();
         BlockState pavingState = RollerMovementBehaviour.getStateToPaveWith(filter);
 
-        // The simulated Replace Tracks mode behaves as Clear Blocks and Pave:
-        // replace the surface and clear only its two blocks of headroom.
+        // Simulated Rollers replace the surface and clear only the configured
+        // number of blocks in the contraption's local-up direction.
         for (int y = 1; y <= SimulatedBehaviorConfig.simulatedRollerClearHeadroomBlocks(); y++) {
             BlockPos target = position.relative(up, y);
             if (canRollThrough(level, target)) {

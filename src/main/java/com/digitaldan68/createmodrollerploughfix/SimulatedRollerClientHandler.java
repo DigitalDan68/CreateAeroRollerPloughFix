@@ -59,8 +59,7 @@ public final class SimulatedRollerClientHandler {
                 }
                 Vec3 velocity = Sable.HELPER.getVelocity(level, subLevel, roller.getBlockPos().getCenter());
                 Vec3 facing = projectedFacing(level, roller);
-                float targetSpeed = roller.mode != null
-                    && roller.mode.getValue() == SimulatedRollerHandler.SIMULATED_PAVING_MODE
+                float targetSpeed = !SimulatedRedstoneLocking.isLocked(roller)
                     && velocity.dot(facing) > 0
                     ? animationSpeed(velocity.length())
                     : 0;

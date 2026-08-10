@@ -1,3 +1,7 @@
 {
-  "create_mod_roller_plough_fix.roller_mode.simulated_behavior": "Simulated Behavior"
+  "create_mod_roller_plough_fix.simulated_locking.title": "Simulated Behavior Lock",
+  "create_mod_roller_plough_fix.simulated_locking.always_locked": "Always Locked",
+  "create_mod_roller_plough_fix.simulated_locking.unpowered_locked": "Unpowered -> Locked",
+  "create_mod_roller_plough_fix.simulated_locking.powered_locked": "Powered -> Locked",
+  "create_mod_roller_plough_fix.simulated_locking.always_unlocked": "Always Unlocked"
 }

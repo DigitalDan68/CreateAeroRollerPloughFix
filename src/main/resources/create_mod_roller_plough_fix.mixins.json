@@ -4,8 +4,11 @@
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
   "mixins": [
+    "PloughBlockMixin",
     "RollerBlockEntityMixin",
-    "RollerMovementBehaviourMixin"
+    "RollerMovementBehaviourMixin",
+    "RollerValueBoxMixin",
+    "ScrollValueBehaviourMixin"
   ],
   "client": [
     "ScrollOptionBehaviourMixin",
