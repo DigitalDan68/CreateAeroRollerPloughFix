@@ -3,5 +3,9 @@
   "create_mod_roller_plough_fix.simulated_locking.always_locked": "Always Locked",
   "create_mod_roller_plough_fix.simulated_locking.unpowered_locked": "Unpowered -> Locked",
   "create_mod_roller_plough_fix.simulated_locking.powered_locked": "Powered -> Locked",
-  "create_mod_roller_plough_fix.simulated_locking.always_unlocked": "Always Unlocked"
+  "create_mod_roller_plough_fix.simulated_locking.always_unlocked": "Always Unlocked",
+  "create_mod_roller_plough_fix.ponder.roller_simulated.header": "Mechanical Rollers on Simulated Contraptions",
+  "create_mod_roller_plough_fix.ponder.roller_simulated.text_1": "These Mechanical Rollers are mounted on a simulated contraption",
+  "create_mod_roller_plough_fix.ponder.roller_simulated.text_2": "Mechanical Rollers only pave in the direction they are moving.",
+  "create_mod_roller_plough_fix.ponder.roller_simulated.text_3": "The Redstone locking behavior controls when the Rollers can operate."
 }
