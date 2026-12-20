@@ -12,3 +12,8 @@ logs/
 .classpath
 .project
 .settings/
+
+.env
+.env.*
+.DS_Store
+Thumbs.db
