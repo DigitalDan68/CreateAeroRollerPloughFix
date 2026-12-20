@@ -5,6 +5,7 @@ import com.simibubi.create.content.contraptions.actors.plough.PloughBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 
@@ -14,6 +15,8 @@ public abstract class PloughBlockMixin implements EntityBlock {
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return ModBlockEntities.SIMULATED_PLOUGH.get().create(pos, state);
+        // Addon variants can inherit this factory without being registered for our type.
+        BlockEntityType<?> type = ModBlockEntities.SIMULATED_PLOUGH.get();
+        return type.isValid(state) ? type.create(pos, state) : null;
     }
 }

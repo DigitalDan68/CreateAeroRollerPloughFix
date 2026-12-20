@@ -37,7 +37,7 @@ public abstract class RollerBlockEntityMixin extends SmartBlockEntity
     implements BlockEntitySubLevelActor, SimulatedLockable {
 
     @Unique
-    private BlockPos sable$previousWorldPos = BlockPos.ZERO;
+    private Vec3 sable$previousWorldPos;
     @Unique
     private SimulatedLockingBehaviour createModRollerPloughFix$lockingBehaviour;
 
@@ -67,6 +67,7 @@ public abstract class RollerBlockEntityMixin extends SmartBlockEntity
     @Override
     public void sable$tick(ServerSubLevel subLevel) {
         if (this.level == null || Sable.HELPER.getContaining(this) != subLevel) {
+            sable$previousWorldPos = null;
             return;
         }
         sable$previousWorldPos = SimulatedRollerHandler.tick(

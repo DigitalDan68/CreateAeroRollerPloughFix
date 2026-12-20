@@ -21,6 +21,10 @@ Sable simulated contraptions.
   Unlocked** modes. **Always Unlocked** is the default.
 - The simulated roller uses paving blocks from inventories on the same
   simulated contraption.
+- Simulated Rollers use a single paving behavior with configurable headroom.
+  Their selector controls the redstone lock. Create's **Clear Blocks and
+  Pave**, **Straight Fill Below**, and **Sloped Fill Below** modes are
+  available on ordinary Create contraptions.
 - Simulated roller animation eases naturally to a stop when the contraption
   reverses, instead of snapping back to its default wheel position.
 - Ordinary Create rollers keep their native **Clear Blocks and Pave** behavior
@@ -71,8 +75,13 @@ for normal, non-simulated contraptions regardless of this config.
 
 ## Building
 
-Run `gradle build` (or add a Gradle wrapper and run `gradlew build`). The mod
-JAR is written to `build/libs`.
+Run `./gradlew build` (or `.\gradlew.bat build` on Windows). The mod JAR
+is written to `build/libs`. The filename and in-game version both use
+`mod_version` from `gradle.properties`.
+
+The project is listed as **Create Aeronautics Addon: Plough & Roll!** and the
+GitHub repository is **CreateAeroRollerPloughFix**. The mod ID remains
+`create_mod_roller_plough_fix` for compatibility with existing saves and configs.
 
 ## Development Disclaimer
 

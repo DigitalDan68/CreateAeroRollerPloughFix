@@ -229,43 +229,78 @@ public final class ModPonderScenes {
 
         scene.idle(25);
 
+        int endingPassTicks = 50;
+        int captionTicks = 75;
+        int captionLeadIn = 12;
+        int captionClearance = 10;
+        double wheelRadiansPerTick = 3.0 / endingPassTicks;
+
+        scene.addKeyframe();
 
         scene.overlay()
-                        .showText(25)
-                        .text("Mechanical Rollers only place in the direction they're moving.")
-                        .pointAt(util.vector().centerOf(roller2))
-                        .placeNearTarget();
+                .showText(captionTicks)
+                .text("Rollers pave only when moving in the direction they face.")
+                .pointAt(util.vector().centerOf(roller2.west(3)))
+                .placeNearTarget();
+
+        scene.idle(captionLeadIn);
 
         WheelMountPonderAnimation.rotate(
                 scene,
                 List.of(leftWheelMount, rightWheelMount),
-                -0.12,
-                25
+                -wheelRadiansPerTick,
+                endingPassTicks
         );
 
         scene.world().moveSection(
                 movingContraption,
                 util.vector().of(3, 0, 0),
-                25
+                endingPassTicks
         );
 
         scene.world().moveSection(
                 movingRollers,
-                util.vector().of(3, 0 ,0),
-                25
+                util.vector().of(3, 0, 0),
+                endingPassTicks
         );
 
-        scene.idle(20);
+        scene.idle(captionTicks - captionLeadIn + captionClearance);
 
         scene.addKeyframe();
 
         scene.overlay()
-                .showText(20)
-                .text("The Redstone locking behavior controls when the Rollers can operate.")
+                .showText(captionTicks)
+                .text("A Redstone lock stops the Rollers while the contraption keeps moving.")
                 .pointAt(util.vector().centerOf(roller2))
                 .placeNearTarget();
 
-        scene.idle(20);
+        scene.idle(captionLeadIn);
+
+        /*
+         * Move forward once more with the Rollers visually stopped. This is
+         * the locked pass: the contraption still travels, but the Roller
+         * animation and paving instructions are deliberately not run.
+         */
+        WheelMountPonderAnimation.rotate(
+                scene,
+                List.of(leftWheelMount, rightWheelMount),
+                wheelRadiansPerTick,
+                endingPassTicks
+        );
+
+        scene.world().moveSection(
+                movingContraption,
+                util.vector().of(-3, 0, 0),
+                endingPassTicks
+        );
+
+        scene.world().moveSection(
+                movingRollers,
+                util.vector().of(-3, 0, 0),
+                endingPassTicks
+        );
+
+        scene.idle(captionTicks - captionLeadIn + captionClearance);
 
 
         scene.markAsFinished();
